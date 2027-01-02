@@ -1421,7 +1421,7 @@
    "id": "max",
    "groupId": "service",
    "name": "HBO Max",
-   "pattern": "(?i)(?<![a-z0-9])(?:hmax|hbo[\\s._-]*max|hbo)(?![a-z0-9])",
+   "pattern": "(?i)(?<![a-z0-9])(?:hmax|hbo[\\s._-]*max|hbo|max(?=[\\s._-]*web))(?![a-z0-9])",
    "imageURL": "https://raw.githubusercontent.com/ameammaram-byte/strand-artwork/main/badges/v2/max.png",
    "tagColor": "#00000000",
    "borderColor": "#00000000",

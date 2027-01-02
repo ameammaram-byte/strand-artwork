@@ -1,0 +1,75 @@
+{
+ "total": 323,
+ "options": [
+  {
+   "key": "debrid",
+   "title": "Debrid and server names",
+   "text": "TorBox, Real-Debrid, media server, local file",
+   "show": [
+    "torbox",
+    "realdebrid"
+   ],
+   "count": 10
+  },
+  {
+   "key": "cached",
+   "title": "Cached or not",
+   "text": "If the file is ready to stream right away",
+   "show": [
+    "cached",
+    "uncached"
+   ],
+   "count": 2
+  },
+  {
+   "key": "services",
+   "title": "Streaming services",
+   "text": "Netflix, Disney+, NRK TV and more, when the file name says so",
+   "show": [
+    "netflix",
+    "disney"
+   ],
+   "count": 80
+  },
+  {
+   "key": "languages",
+   "title": "Languages",
+   "text": "Audio languages with flags",
+   "show": [
+    "lang-en",
+    "lang-no"
+   ],
+   "count": 72
+  },
+  {
+   "key": "subtitles",
+   "title": "Subtitles",
+   "text": "Subtitle languages with flags",
+   "show": [
+    "sub-en",
+    "sub-no"
+   ],
+   "count": 36
+  },
+  {
+   "key": "editions",
+   "title": "Editions and release info",
+   "text": "Extended, director's cut, IMAX, proper, repack",
+   "show": [
+    "imax",
+    "extended"
+   ],
+   "count": 26
+  },
+  {
+   "key": "filetype",
+   "title": "File type and live TV",
+   "text": "MKV, MP4, live, replay",
+   "show": [
+    "mkv",
+    "live"
+   ],
+   "count": 10
+  }
+ ]
+}

@@ -47,6 +47,18 @@
   #lang-status.ok { color:var(--accent); } #lang-status.err { color:#ff8f8f; }
   #up-status { min-height:24px; color:var(--muted); margin:12px 0 0; }
   #up-status.ok { color:var(--accent); } #up-status.err { color:#ff8f8f; }
+  .picks { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:10px; margin:16px 0 18px; }
+  .picks label { display:flex; gap:12px; align-items:flex-start; padding:14px; cursor:pointer;
+           background:#121212; border:1px solid var(--line); border-radius:12px; }
+  .picks input { width:20px; height:20px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
+  .picks small { display:block; color:var(--muted); font-size:14px; line-height:1.4; }
+  .picks .ex { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .picks .ex img { height:22px; width:auto; display:block; }
+  .picks label:not(:has(input:checked)) .ex { opacity:.3; }
+  #badge-link { width:100%; margin:6px 0 14px; padding:13px 14px; background:#121212; color:var(--text);
+           border:1px solid var(--line); border-radius:12px; font:13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #badge-status { min-height:24px; color:var(--muted); margin:12px 0 0; }
+  #badge-status.ok { color:var(--accent); } #badge-status.err { color:#ff8f8f; }
 
 </style>
 </head>
@@ -61,6 +73,7 @@
     <button class="primary" id="copy" disabled>Loading shelves…</button>
     <button id="download" disabled>Download JSON</button>
     <a class="button" href="#language">Change language</a>
+    <a class="button" href="#badges">Source badges</a>
   </div>
   <p id="status" role="status"></p>
 
@@ -101,6 +114,25 @@
     </div>
     <p id="lang-status" role="status"></p>
     <p class="muted" style="margin:14px 0 0">Logos, people and film series keep their names, and the rows inside each folder stay in English. You can paste translated shelves here again to switch language or go back to English.</p>
+  </section>
+
+  <section id="badges">
+    <h2>Pick your source badges</h2>
+    <p class="muted" style="margin:0 0 12px">Colourful badges for the source list in Strand. Untick what you don't want to see, then add your link. Resolution, HDR, 3D, source, sound and codec badges are always included.</p>
+    <div class="picks" id="picks"></div>
+    <label class="field" for="badge-link">Your badge link</label>
+    <input id="badge-link" readonly value="Loading…">
+    <div class="actions">
+      <button class="primary" id="badgeCopy" disabled>Copy link</button>
+      <button id="badgeAll" disabled>Tick all</button>
+      <button id="badgeNone" disabled>Untick all</button>
+    </div>
+    <p id="badge-status" role="status"></p>
+    <ol>
+      <li>In Strand, go to Settings → Sources → <b>Source Appearance</b>.</li>
+      <li>Under Source Badges, paste the link into <b>Add a pack URL</b> and press <b>Add</b>.</li>
+      <li>Pick the new pack so it gets the checkmark. To change your choice later, add a new link and pick that one.</li>
+    </ol>
   </section>
 
   <section>
@@ -367,6 +399,50 @@
     a.download = 'strand-shelves-' + resultLang + '.json';
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+})();
+
+// Badge picker. Strand needs a real link, so refresh/badge-packs.py makes one pack per choice.
+(() => {
+  const RAW = 'https://raw.githubusercontent.com/ameammaram-byte/strand-artwork/main/badges/';
+  const $ = id => document.getElementById(id);
+  const link = $('badge-link'), copyBtn = $('badgeCopy');
+  const say = (m, c) => { $('badge-status').textContent = m; $('badge-status').className = c || ''; };
+  let options = [], total = 0;
+  const boxes = () => [...$('picks').querySelectorAll('input')];
+
+  function update() {
+    const off = options.filter((o, i) => !boxes()[i].checked);
+    const file = !off.length ? 'badges-v2' : off.length === options.length ? 'packs/badges-basics'
+      : 'packs/badges-no-' + off.map(o => o.key).join('-');
+    link.value = RAW + file + '.json';
+    say(off.reduce((n, o) => n - o.count, total) + ' badges in this pack.');
+  }
+
+  fetch('badges/packs/index.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    options = d.options; total = d.total;
+    for (const o of options) {
+      const label = document.createElement('label'), text = document.createElement('span'), ex = document.createElement('span');
+      const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, name: o.key });
+      box.addEventListener('change', update);
+      ex.className = 'ex';
+      ex.append(...o.show.map(id => Object.assign(new Image(), { src: 'badges/v2/' + id + '.png', alt: '' })));
+      text.append(Object.assign(document.createElement('b'), { textContent: o.title }), Object.assign(document.createElement('small'), { textContent: o.text }), ex);
+      label.append(box, text);
+      $('picks').append(label);
+    }
+    copyBtn.disabled = $('badgeAll').disabled = $('badgeNone').disabled = false;
+    update();
+  }).catch(() => { link.value = RAW + 'badges-v2.json'; copyBtn.disabled = false; say('The choices could not be loaded. This link has all the badges.', 'err'); });
+
+  const setAll = on => { boxes().forEach(b => { b.checked = on; }); update(); };
+  $('badgeAll').addEventListener('click', () => setAll(true));
+  $('badgeNone').addEventListener('click', () => setAll(false));
+  link.addEventListener('focus', () => link.select());
+  copyBtn.addEventListener('click', () => {
+    const done = () => say('Copied. Paste it in Strand under Settings → Sources → Source Appearance → Add a pack URL.', 'ok');
+    const old = () => { link.select(); document.execCommand('copy') ? done() : say('Copying was blocked. Select the link and copy it yourself.', 'err'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link.value).then(done).catch(old); else old();
   });
 })();
 </script>
