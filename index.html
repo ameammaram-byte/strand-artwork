@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipflix HQ: shelves for Strand</title>
+<meta name="description" content="Sharper Shipflix-style shelves for Strand, with IMDb Top Movies and Series and artwork refreshed daily.">
+<style>
+  :root { --bg:#141414; --card:#1d1d1d; --line:#2c2c2c; --text:#f2f2f2; --muted:#9a9a9a; --accent:#c9b4f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:48px 22px 64px; }
+  h1 { font-size:clamp(34px,6vw,52px); line-height:1.05; margin:0 0 12px; letter-spacing:-.02em; }
+  h1 span { color:var(--accent); display:block; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 32px; max-width:620px; }
+  .preview { width:100%; border-radius:14px; border:1px solid var(--line); display:block; margin:0 0 32px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:0 0 10px; }
+  button, .button { font:inherit; font-weight:600; border-radius:12px; padding:14px 22px; cursor:pointer;
+           border:1px solid var(--line); background:var(--card); color:var(--text); text-decoration:none; }
+  button.primary { background:var(--accent); color:#17121f; border-color:var(--accent); font-size:17px; }
+  button:disabled { opacity:.55; cursor:progress; }
+  #status { min-height:24px; color:var(--muted); margin:0 0 36px; }
+  #status.ok { color:var(--accent); }
+  #status.err { color:#ff8f8f; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 26px; margin:0 0 20px; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  ol, ul { margin:0; padding-left:22px; }
+  li { margin:6px 0; }
+  b { color:var(--text); }
+  .muted { color:var(--muted); }
+  footer { color:var(--muted); font-size:14px; margin-top:36px; }
+  footer a, section a { color:var(--accent); }
+  textarea { position:absolute; left:-9999px; }
+  textarea.paste { position:static; width:100%; min-height:140px; resize:vertical; margin:6px 0 14px;
+           background:#121212; color:var(--text); border:1px solid var(--line); border-radius:12px;
+           padding:12px 14px; font:13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  label.check { display:flex; gap:10px; align-items:center; margin:0 0 16px; cursor:pointer; }
+  label.check input { width:20px; height:20px; accent-color:var(--accent); }
+  .tabs { display:flex; gap:8px; margin:0 0 18px; }
+  select { font:inherit; font-weight:600; width:100%; max-width:340px; margin:6px 0 16px; padding:13px 14px;
+           background:#121212; color:var(--text); border:1px solid var(--line); border-radius:12px; }
+  label.field { display:block; color:var(--muted); font-size:14px; }
+  .samples { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 18px; }
+  .samples img { width:100%; aspect-ratio:16/9; border-radius:10px; border:1px solid var(--line); display:block; background:#1a1a1a; }
+  #lang-status { min-height:24px; color:var(--muted); margin:12px 0 0; }
+  #lang-status.ok { color:var(--accent); } #lang-status.err { color:#ff8f8f; }
+  #up-status { min-height:24px; color:var(--muted); margin:12px 0 0; }
+  #up-status.ok { color:var(--accent); } #up-status.err { color:#ff8f8f; }
+
+</style>
+</head>
+<body>
+<main>
+  <h1>Shipflix HQ <span>shelves for Strand</span></h1>
+  <p class="lead">A sharper mod of the Shipflix shelves: higher-res artwork, new IMDb Top Movies and Series shelves, and every tile and background redrawn from TMDB each morning. Take the full setup, or upgrade the one you already have.</p>
+
+  <img class="preview" src="preview.png" alt="The IMDb Top Movies and IMDb Top Series shelves in Strand">
+
+  <div class="actions">
+    <button class="primary" id="copy" disabled>Loading shelves…</button>
+    <button id="download" disabled>Download JSON</button>
+    <a class="button" href="#language">Change language</a>
+  </div>
+  <p id="status" role="status"></p>
+
+
+  <section id="upgrade">
+    <h2>Already have your own Shipflix setup?</h2>
+    <p class="muted" style="margin:0 0 12px">Keep your own shelves and just get the sharper, daily-refreshed artwork. This runs entirely in your browser: nothing is uploaded or stored.</p>
+    <ol>
+      <li>In Strand, go to Settings → Shelves → <b>Copy to Clipboard</b>.</li>
+      <li>Paste it below, choose whether to add the IMDb shelves, and tap <b>Upgrade my shelves</b>.</li>
+      <li>Tap <b>Copy upgraded shelves</b>, then in Strand go to Import from Clipboard → <b>Overwrite</b>.</li>
+    </ol>
+    <textarea class="paste" id="mine" placeholder="Paste your Strand shelves here" spellcheck="false" autocomplete="off"></textarea>
+    <label class="check"><input type="checkbox" id="addImdb" checked> Add the IMDb Top Movies and IMDb Top Series shelves</label>
+    <div class="actions">
+      <button class="primary" id="upgradeBtn" disabled>Loading…</button>
+      <button id="copyUp" disabled>Copy upgraded shelves</button>
+    </div>
+    <p id="up-status" role="status"></p>
+  </section>
+
+  <section id="language">
+    <h2>Change the language</h2>
+    <p class="muted" style="margin:0 0 12px">Get your shelf titles and tiles in another language, including the text drawn on the tiles. This runs entirely in your browser: nothing is uploaded or stored.</p>
+    <ol>
+      <li>In Strand, go to Settings → Shelves → <b>Copy to Clipboard</b>. Save a copy in a note as a backup.</li>
+      <li>Paste it below, choose a language, and tap <b>Translate my shelves</b>.</li>
+      <li>Tap <b>Copy translated shelves</b>, then in Strand go to Import from Clipboard → <b>Overwrite</b>.</li>
+    </ol>
+    <textarea class="paste" id="langIn" aria-label="Your Strand shelves" placeholder="Paste your Strand shelves here" spellcheck="false" autocomplete="off"></textarea>
+    <label class="field" for="langSel">Language</label>
+    <select id="langSel" disabled></select>
+    <div class="samples" id="samples" aria-hidden="true"></div>
+    <div class="actions">
+      <button class="primary" id="langBtn" disabled>Loading…</button>
+      <button id="langCopy" disabled>Copy translated shelves</button>
+      <button id="langDl" disabled>Download JSON</button>
+    </div>
+    <p id="lang-status" role="status"></p>
+    <p class="muted" style="margin:14px 0 0">Logos, people and film series keep their names, and the rows inside each folder stay in English. You can paste translated shelves here again to switch language or go back to English.</p>
+  </section>
+
+  <section>
+    <h2>How to import the full setup</h2>
+    <ol>
+      <li><b>Back up your shelves first.</b> In Strand, go to Settings → Shelves → Copy to Clipboard, then paste it into a note and save it.</li>
+      <li>Come back here and tap <b>Copy shelves</b>.</li>
+      <li>In Strand, go to Settings → Shelves → <b>Import from Clipboard</b> and allow pasting if asked.</li>
+      <li>Choose <b>Overwrite</b> to use the full setup, or <b>Append</b> to add it next to yours. Append can create duplicates.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What's different from Shipflix</h2>
+    <ul>
+      <li><b>Sharper artwork.</b> Posters are 780 px instead of 500 px, the stills are full size, and every image is saved as JPEG, which Strand shrinks without jagged edges.</li>
+      <li><b>IMDb Top Movies and IMDb Top Series.</b> Each shelf starts with an overall top tile, followed by genre tiles.</li>
+      <li><b>Fresh artwork every day.</b> All tiles and backgrounds are redrawn from live TMDB data each morning.</li>
+    </ul>
+    <p class="muted" style="margin:14px 0 0">To get the fresh artwork automatically, set Strand → Settings → Folder Artwork → Check for New Artwork to Daily. New movies and shows appear in the folders straight away.</p>
+  </section>
+
+  <footer>
+    Design, layouts and category curation by <a href="https://shipflix.github.io/artwork/">Shipflix</a> (MIT licence) and <a href="https://kaptain.stream/">Kaptain</a>. This is an unofficial mod, not an official Shipflix, Kaptain or Strand release.<br>
+    Film images and data from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Shelves only: no media, streams or accounts are included.<br>
+    <a href="https://github.com/ameammaram-byte/strand-artwork">Source on GitHub</a>
+  </footer>
+  <textarea id="fallback" aria-hidden="true" tabindex="-1"></textarea>
+</main>
+<script>
+(() => {
+  const copyBtn = document.getElementById('copy');
+  const dlBtn = document.getElementById('download');
+  const status = document.getElementById('status');
+  let text = '';
+
+  function say(msg, cls) { status.textContent = msg; status.className = cls || ''; }
+
+  // Load the shelves up front, so the copy happens instantly inside the tap.
+  // Safari only allows clipboard writes while it still counts as part of the tap.
+  fetch('shelves.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => {
+      const shelves = JSON.parse(t);
+      const folders = shelves.reduce((n, s) => n + ((((s.source || {}).group || {})._0 || {}).contentSources || []).length, 0);
+      text = t;
+      copyBtn.textContent = 'Copy shelves';
+      copyBtn.disabled = dlBtn.disabled = false;
+      say(shelves.length + ' shelves · ' + folders + ' folders · ' + Math.round(t.length / 1024) + ' KB');
+    })
+    .catch(() => say('Could not load the shelves. Refresh the page to try again.', 'err'));
+
+  function legacyCopy() {
+    const area = document.getElementById('fallback');
+    area.value = text;
+    area.select();
+    area.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    area.value = '';
+    return ok;
+  }
+
+  copyBtn.addEventListener('click', () => {
+    if (!text) return;
+    const done = () => say('Copied. Open Strand → Settings → Shelves → Import from Clipboard.', 'ok');
+    const fail = () => say('Copying was blocked. Use Download JSON instead, or try another browser.', 'err');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => (legacyCopy() ? done() : fail()));
+    } else {
+      legacyCopy() ? done() : fail();
+    }
+  });
+
+  dlBtn.addEventListener('click', () => {
+    if (!text) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = 'shipflix-hq-shelves.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+})();
+
+(() => {
+  const BASE = 'https://raw.githubusercontent.com/ameammaram-byte/strand-artwork/main/hq/';
+  const EXTRAS = { addImdb: ['IMDb Top Movies', 'IMDb Top Series'] };
+  const btn = document.getElementById('upgradeBtn');
+  const copyBtn = document.getElementById('copyUp');
+  const box = document.getElementById('mine');
+  const status = document.getElementById('up-status');
+  let keys = null, extras = {}, result = '';
+  const say = (m, c) => { status.textContent = m; status.className = c || ''; };
+  // Shipflix images (and older copies from this repo) look like .../images/<key>.webp or .../hq/<key>.webp
+  const pattern = /^https:\/\/[^\s"]+\/(?:images|hq|strand-artwork\/main)\/([a-z0-9-]+?)(-background)?\.(?:webp|jpg|png)(?:\?[^\s"]*)?$/;
+
+  Promise.all([
+    fetch('hq/index.json', { cache: 'no-store' }).then(r => r.json()),
+    fetch('shelves.json', { cache: 'no-store' }).then(r => r.json()),
+  ]).then(([index, shelves]) => {
+    keys = new Set(index.keys);
+    for (const [id, titles] of Object.entries(EXTRAS)) extras[id] = shelves.filter(s => titles.includes(s.title));
+    btn.textContent = 'Upgrade my shelves';
+    btn.disabled = false;
+  }).catch(() => say('Could not load the artwork list. Refresh the page to try again.', 'err'));
+
+  function upgradeUrl(url, stats) {
+    const m = typeof url === 'string' && url.match(pattern);
+    if (!m) return url;
+    if (!keys.has(m[1])) { stats.kept++; return url; }
+    stats.upgraded++;
+    return BASE + m[1] + (m[2] || '') + '.jpg';
+  }
+
+  btn.addEventListener('click', () => {
+    copyBtn.disabled = true; result = '';
+    let shelves;
+    try { shelves = JSON.parse(box.value.trim()); }
+    catch (e) { return say('That does not look like Strand shelves. Copy them again from Settings → Shelves → Copy to Clipboard.', 'err'); }
+    if (!Array.isArray(shelves)) return say('That does not look like Strand shelves. Copy them again from Settings → Shelves → Copy to Clipboard.', 'err');
+    const stats = { upgraded: 0, kept: 0 };
+    const walk = node => {
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      if (node && typeof node === 'object') {
+        for (const k of Object.keys(node)) {
+          if (/ImageURL$/i.test(k) && typeof node[k] === 'string') node[k] = upgradeUrl(node[k], stats);
+          else walk(node[k]);
+        }
+      }
+    };
+    walk(shelves);
+    let added = 0, already = 0;
+    const have = new Set(shelves.map(s => s.id));
+    let order = shelves.reduce((m, s) => Math.max(m, typeof s.sortOrder === 'number' ? s.sortOrder : 0), 0);
+    for (const id of Object.keys(EXTRAS)) {
+      if (!document.getElementById(id).checked) continue;
+      for (const s of extras[id]) {
+        if (have.has(s.id) || shelves.some(x => x.title === s.title)) { already++; continue; }
+        shelves.push(Object.assign(JSON.parse(JSON.stringify(s)), { sortOrder: ++order }));
+        added++;
+      }
+    }
+    result = JSON.stringify(shelves);
+    copyBtn.disabled = false;
+    const parts = [stats.upgraded + ' images upgraded'];
+    if (stats.kept) parts.push(stats.kept + ' kept as they were (Shipflix folders without new artwork)');
+    if (added) parts.push(added + (added === 1 ? ' shelf' : ' shelves') + ' added');
+    if (already) parts.push(already + (already === 1 ? ' shelf was' : ' shelves were') + ' already in your setup');
+    say(parts.join(' · ') + '. Now tap Copy upgraded shelves.', 'ok');
+  });
+
+  copyBtn.addEventListener('click', () => {
+    if (!result) return;
+    const done = () => say('Copied. In Strand go to Settings → Shelves → Import from Clipboard → Overwrite.', 'ok');
+    const legacy = () => { const a = document.getElementById('fallback'); a.value = result; a.select(); const ok = document.execCommand('copy'); a.value = ''; return ok; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(result).then(done).catch(() => legacy() ? done() : say('Copying was blocked. Try another browser.', 'err'));
+    else legacy() ? done() : say('Copying was blocked. Try another browser.', 'err');
+  });
+})();
+
+// Language changer. Wording is in lang/strings.json, tiles are drawn by refresh/lang.py.
+(() => {
+  const RAW = 'https://raw.githubusercontent.com/ameammaram-byte/strand-artwork/main/';
+  const $ = id => document.getElementById(id);
+  const box = $('langIn'), sel = $('langSel'), btn = $('langBtn'), copyBtn = $('langCopy'), dlBtn = $('langDl'), samples = $('samples');
+  const SAMPLES = ['discover--new-movies', 'genres--comedy', 'based-on--true-story'];
+  let S = null, drawn = null, result = '', resultLang = '';
+  const shelfNames = new Map(), tileNames = new Map();
+  const say = (m, c) => { $('lang-status').textContent = m; $('lang-status').className = c || ''; };
+  const low = t => String(t).trim().toLowerCase();
+  // Shipflix images, this repo's English tiles, and tiles already translated here.
+  const pattern = /^https:\/\/[^\s"]+\/(?:images|hq|strand-artwork\/main|lang\/([a-z]+))\/([a-z0-9-]+?)\.(?:webp|jpg|png)(?:\?[^\s"]*)?$/;
+  const shelfText = (en, lang) => lang === 'en' ? en : S.shelves[en][lang];
+  const tileText = (key, lang) => lang === 'en' ? S.tiles[key].en : S.tiles[key][lang][0];
+  const tileUrl = (key, lang) => RAW + (lang === 'en' ? 'hq/' : 'lang/' + lang + '/') + key + '.jpg';
+
+  const get = url => fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  get('lang/strings.json').then(strings => {
+    S = strings;
+    const codes = ['en', ...Object.keys(S.languages)];
+    for (const en of Object.keys(S.shelves)) for (const c of codes) shelfNames.set(low(shelfText(en, c)), en);
+    for (const key of Object.keys(S.tiles)) for (const c of codes) {
+      const t = low(tileText(key, c));
+      if (!tileNames.has(t)) tileNames.set(t, new Set());
+      tileNames.get(t).add(key);
+    }
+    for (const c of codes) sel.add(new Option(c === 'en' ? 'English' : S.languages[c].name, c));
+    const wanted = navigator.language.toLowerCase();
+    const guess = wanted === 'pt-br' ? 'ptbr' : { nb: 'no', nn: 'no' }[wanted.slice(0, 2)] || wanted.slice(0, 2);
+    sel.value = S.languages[guess] ? guess : 'no';
+    return get(RAW + 'lang/index.json');
+  }).then(index => {
+    drawn = new Set(index.keys);
+    sel.disabled = btn.disabled = false;
+    btn.textContent = 'Translate my shelves';
+    preview();
+  }).catch(() => { btn.textContent = 'Not available'; say('The translated tiles could not be loaded. Refresh the page to try again in a few minutes.', 'err'); });
+
+  function preview() {
+    samples.replaceChildren(...SAMPLES.map(k => Object.assign(new Image(), { src: tileUrl(k, sel.value), alt: '' })));
+  }
+  function reset() { result = ''; copyBtn.disabled = dlBtn.disabled = true; say(''); }
+  sel.addEventListener('change', () => { preview(); reset(); });
+  box.addEventListener('input', reset);
+
+  function translate(shelves, lang) {
+    const n = { shelves: 0, tiles: 0, kept: 0, art: 0 };
+    for (const shelf of shelves) {
+      if (!shelf || typeof shelf !== 'object') continue;
+      const group = ((shelf.source || {}).group || {})._0;
+      const en = shelfNames.get(low(shelf.title));
+      if (en) { shelf.title = shelfText(en, lang); n.shelves++; }
+      if (!group) continue;
+      const enGroup = shelfNames.get(low(group.title));
+      if (enGroup) group.title = shelfText(enGroup, lang);
+      for (const tile of group.contentSources || []) {
+        const m = typeof tile.coverImageURL === 'string' && tile.coverImageURL.match(pattern);
+        const key = m && m[2];
+        if (key && S.tiles[key] && drawn.has(key)) {
+          tile.title = tileText(key, lang);
+          // Going back to English only replaces tiles this page translated.
+          if (lang !== 'en' || m[1]) tile.coverImageURL = tileUrl(key, lang);
+          n.tiles++;
+        } else if (key && (key.includes('--') || m[1])) {
+          n.kept++;   // logos, people and film series
+        } else {
+          // The person's own artwork: translate the name if it has one clear meaning.
+          const texts = new Set([...(tileNames.get(low(tile.title)) || [])].map(k => tileText(k, lang)));
+          if (texts.size === 1) { tile.title = [...texts][0]; n.art++; } else n.kept++;
+        }
+      }
+    }
+    return n;
+  }
+
+  btn.addEventListener('click', () => {
+    reset();
+    let shelves;
+    try { shelves = JSON.parse(box.value.trim()); } catch (e) {}
+    if (!Array.isArray(shelves)) return say('That does not look like Strand shelves. Copy them again from Settings → Shelves → Copy to Clipboard.', 'err');
+    const n = translate(shelves, sel.value);
+    if (!n.shelves && !n.tiles && !n.art) return say('None of these shelves use names this page knows, so there was nothing to translate.', 'err');
+    result = JSON.stringify(shelves);
+    resultLang = sel.value;
+    copyBtn.disabled = dlBtn.disabled = false;
+    const count = (x, one, many) => x + ' ' + (x === 1 ? one : many);
+    const parts = [count(n.shelves, 'shelf title', 'shelf titles') + ' and ' + count(n.tiles, 'tile', 'tiles') + ' now in ' + sel.selectedOptions[0].text];
+    if (n.art) parts.push(count(n.art, 'tile', 'tiles') + ' with your own artwork got a new name but kept the picture');
+    if (n.kept) parts.push(count(n.kept, 'tile', 'tiles') + ' kept as they were (logos and names)');
+    say(parts.join(' · ') + '. Now tap Copy translated shelves.', 'ok');
+  });
+
+  copyBtn.addEventListener('click', () => {
+    if (!result) return;
+    const done = () => say('Copied. In Strand go to Settings → Shelves → Import from Clipboard → Overwrite.', 'ok');
+    const legacy = () => { const a = $('fallback'); a.value = result; a.select(); const ok = document.execCommand('copy'); a.value = ''; return ok; };
+    const old = () => legacy() ? done() : say('Copying was blocked. Use Download JSON instead.', 'err');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(result).then(done).catch(old); else old();
+  });
+  dlBtn.addEventListener('click', () => {
+    if (!result) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([result], { type: 'application/json' }));
+    a.download = 'strand-shelves-' + resultLang + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+})();
+</script>
+</body>
+</html>

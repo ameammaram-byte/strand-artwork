@@ -1,0 +1,48 @@
+name: Refresh artwork daily
+on:
+  schedule:
+    - cron: '17 4 * * *'   # every day at 04:17 UTC (05:17 in Norway)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Redraw only these folders (comma-separated keys or prefixes, e.g. norwegian-streaming). Leave empty to redraw everything.'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: refresh-artwork
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer
+        run: python -m pip install Pillow==12.3.0
+      - name: Update the IMDb genre lists
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+        run: python refresh/imdb-genres.py
+      - name: Render fresh artwork
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          REFRESH_ONLY: ${{ github.event.inputs.only }}
+        run: python refresh/run.py
+      - name: Draw the translated tiles
+        run: python refresh/lang.py
+      - name: Publish (keeps history to a single commit so the repo stays small)
+        run: |
+          git config user.name "artwork-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan refreshed
+          git read-tree --empty
+          git add hq lang badges refresh shelves.json .github README.md .gitignore index.html preview.png .nojekyll
+          git commit -q -m "Artwork refresh $(date -u +%F)"
+          git push -f origin refreshed:main

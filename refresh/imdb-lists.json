@@ -1,0 +1,20 @@
+{
+ "imdb-movies-action": 8745105,
+ "imdb-movies-adventure": 8745106,
+ "imdb-movies-animation": 8745107,
+ "imdb-movies-comedy": 8745108,
+ "imdb-movies-crime": 8745109,
+ "imdb-movies-drama": 8745110,
+ "imdb-movies-scifi": 8745111,
+ "imdb-movies-thriller": 8745112,
+ "imdb-movies-war": 8745113,
+ "imdb-movies-western": 8745114,
+ "imdb-series-drama": 8745115,
+ "imdb-series-crime": 8745116,
+ "imdb-series-comedy": 8745117,
+ "imdb-series-animation": 8745118,
+ "imdb-series-scifi": 8745119,
+ "imdb-series-mystery": 8745120,
+ "imdb-series-action": 8745121,
+ "imdb-series-documentary": 8745122
+}

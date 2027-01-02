@@ -1,0 +1,246 @@
+{
+ "imdb-top-movies": {
+  "lines": [
+   "IMDb",
+   "Top Movies"
+  ],
+  "stack": [
+   "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+   "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+   "/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+  ]
+ },
+ "imdb-top-series": {
+  "lines": [
+   "IMDb",
+   "Top Series"
+  ],
+  "stack": [
+   "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+   "/pGzV187ogXzgJrvPRy2YPi29ofH.jpg",
+   "/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg"
+  ]
+ },
+ "imdb-movies-action": {
+  "lines": [
+   "Top Action",
+   "Movies"
+  ],
+  "stack": [
+   "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+   "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
+   "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg"
+  ]
+ },
+ "imdb-movies-adventure": {
+  "lines": [
+   "Top Adventure",
+   "Movies"
+  ],
+  "stack": [
+   "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+   "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+   "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg"
+  ]
+ },
+ "imdb-movies-animation": {
+  "lines": [
+   "Top Animated",
+   "Movies"
+  ],
+  "stack": [
+   "/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+   "/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+   "/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg"
+  ]
+ },
+ "imdb-movies-comedy": {
+  "lines": [
+   "Top Comedy",
+   "Movies"
+  ],
+  "stack": [
+   "/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
+   "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+   "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg"
+  ]
+ },
+ "imdb-movies-crime": {
+  "lines": [
+   "Top Crime",
+   "Movies"
+  ],
+  "stack": [
+   "/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
+   "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
+   "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg"
+  ]
+ },
+ "imdb-movies-drama": {
+  "lines": [
+   "Top Drama",
+   "Movies"
+  ],
+  "stack": [
+   "/ppd84D2i9W8jXmsyInGyihiSyqz.jpg",
+   "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+   "/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg"
+  ]
+ },
+ "imdb-movies-scifi": {
+  "lines": [
+   "Top Sci-Fi",
+   "Movies"
+  ],
+  "stack": [
+   "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+   "/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
+   "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg"
+  ]
+ },
+ "imdb-movies-thriller": {
+  "lines": [
+   "Top Thriller",
+   "Movies"
+  ],
+  "stack": [
+   "/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+   "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+   "/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg"
+  ]
+ },
+ "imdb-movies-war": {
+  "lines": [
+   "Top War",
+   "Movies"
+  ],
+  "stack": [
+   "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+   "/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg"
+  ]
+ },
+ "imdb-movies-western": {
+  "lines": [
+   "Top Western",
+   "Movies"
+  ],
+  "stack": [
+   "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg"
+  ]
+ },
+ "imdb-series-drama": {
+  "lines": [
+   "Top Drama",
+   "Series"
+  ],
+  "stack": [
+   "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+   "/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+   "/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg"
+  ]
+ },
+ "imdb-series-crime": {
+  "lines": [
+   "Top Crime",
+   "Series"
+  ],
+  "stack": [
+   "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+   "/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+   "/cuV2O5ZyDLHSOWzg3nLVljp1ubw.jpg"
+  ]
+ },
+ "imdb-series-comedy": {
+  "lines": [
+   "Top Comedy",
+   "Series"
+  ],
+  "stack": [
+   "/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg",
+   "/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
+   "/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg"
+  ]
+ },
+ "imdb-series-animation": {
+  "lines": [
+   "Top Animated",
+   "Series"
+  ],
+  "stack": [
+   "/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+   "/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg",
+   "/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg"
+  ]
+ },
+ "imdb-series-scifi": {
+  "lines": [
+   "Top Sci-Fi",
+   "& Fantasy"
+  ],
+  "stack": [
+   "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+   "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+   "/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg"
+  ]
+ },
+ "imdb-series-mystery": {
+  "lines": [
+   "Top Mystery",
+   "Series"
+  ],
+  "stack": [
+   "/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
+   "/lA9CNSdo50iQPZ8A2fyVpMvJZAf.jpg",
+   "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg"
+  ]
+ },
+ "imdb-series-action": {
+  "lines": [
+   "Top Action",
+   "& Adventure"
+  ],
+  "stack": [
+   "/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
+   "/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
+   "/vZcKsy4sGAvWMVqLluwYuoi11Kj.jpg"
+  ]
+ },
+ "imdb-series-documentary": {
+  "lines": [
+   "Top Docu",
+   "Series"
+  ],
+  "stack": [
+   "/5maYKYzWpE68ycxGh1luu4P2LOS.jpg",
+   "/wRSnArnQBmeUYb5GWDU595bGsBr.jpg",
+   "/j1NsoYYDYHnPkRr7Enqr8tlexgO.jpg"
+  ]
+ },
+ "streaming-services--nrk-tv": {
+  "tile": {
+   "asset": "logos/nrk-tv-tile.png"
+  },
+  "lines": [
+   "NRK TV"
+  ],
+  "stack": []
+ },
+ "streaming-services--tv-2-play": {
+  "tile": {
+   "asset": "logos/tv-2-play-tile.png"
+  },
+  "lines": [
+   "TV 2 Play"
+  ],
+  "stack": []
+ },
+ "streaming-services--viaplay": {
+  "tile": {
+   "asset": "logos/viaplay-tile.png"
+  },
+  "lines": [
+   "Viaplay"
+  ],
+  "stack": []
+ }
+}
